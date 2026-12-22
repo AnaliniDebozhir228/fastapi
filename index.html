@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My FastAPI Project</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <main>
+        <h1>FastAPI application</h1>
+
+        <section>
+            {% if message %}
+                <p>Welcome to the application!</p>
+            {% else %}
+                <p>No items yet.</p>
+            {% endif %}
+
+            {% for item_id, item_data in message.items() %}
+                <p>{{ item_id, item_data }}</p>
+            {% endfor %}
+        </section>
+
+        <section>
+            <form
+                action="http://127.0.0.1:8000/uploads/"
+                method="POST"
+                enctype="multipart/form-data"
+            >
+                <label for="files">Choose files:</label>
+                <input
+                    type="file"
+                    id="files"
+                    name="files"
+                    accept=".jpg,.jpeg,.png,.pdf"
+                    multiple
+                >
+                <br><br>
+                <input type="submit" value="Upload">
+            </form>
+        </section>
+    </main>
+</body>
+</html>
